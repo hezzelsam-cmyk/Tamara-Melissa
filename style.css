@@ -1,0 +1,205 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* PAGE 1 */
+
+.intro-page {
+    background: linear-gradient(135deg, #ffb6d9, #ff69b4, #ffc0cb);
+    color: #8b174f;
+}
+
+/* PAGE 2 */
+
+.letter-page {
+    background: linear-gradient(135deg, #ff1493, #ff69b4, #ff85c1);
+    color: white;
+}
+
+/* PAGE 3 */
+
+.question-page {
+    background: linear-gradient(135deg, #ffc0cb, #ff69b4, #ff1493);
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.intro-content,
+.letter-content,
+.question-content {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 22px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 6vw, 2.5rem);
+    margin: 20px 0;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.small-message {
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+.heart-icon {
+    font-size: 4rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* BUTTONS */
+
+.next-button {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-decoration: none;
+    background: white;
+    color: #ff1493;
+    padding: 15px 45px;
+    border-radius: 40px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 20px #b0005060;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.next-button:hover {
+    transform: translateX(-50%) scale(1.08);
+    background: #ffe4ef;
+}
+
+/* LETTER BOX */
+
+.letter-box {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 30px 22px;
+    margin: 25px 0;
+    line-height: 2;
+    box-shadow: 0 10px 35px #8b174f30;
+    text-align: left;
+}
+
+.letter-box p {
+    margin-bottom: 18px;
+}
+
+/* PROPOSAL BUTTONS */
+
+.answer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.yes-button,
+.maybe-button {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 35px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes-button {
+    background: white;
+    color: #ff1493;
+}
+
+.maybe-button {
+    background: #ffb6d9;
+    color: #8b174f;
+}
+
+.yes-button:hover,
+.maybe-button:hover {
+    transform: scale(1.1);
+}
+
+/* FLOATING EMOJIS */
+
+.floating-emojis {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-emoji {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* RESPONSE */
+
+#response {
+    margin-top: 30px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1.7;
+}
